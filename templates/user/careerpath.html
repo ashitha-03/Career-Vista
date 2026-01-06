@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Components / Accordion - NiceAdmin Bootstrap Template</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{{url_for('static',filename='assets/user/img/favicon.png')}}" rel="icon">
+  <link href="{{url_for('static',filename='assets/user/img/apple-touch-icon.png')}}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{url_for('static',filename='assets/user/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+  <link href="{{url_for('static',filename='assets/user/vendor/bootstrap-icons/bootstrap-icons.css')}}" rel="stylesheet">
+  <link href="{{url_for('static',filename='assets/user/vendor/boxicons/css/boxicons.min.css')}}" rel="stylesheet">
+  <link href="{{url_for('static',filename='assets/user/vendor/quill/quill.snow.css')}}" rel="stylesheet">
+  <link href="{{url_for('static',filename='assets/user/vendor/quill/quill.bubble.css')}}" rel="stylesheet">
+  <link href="{{url_for('static',filename='assets/user/vendor/remixicon/remixicon.css')}}" rel="stylesheet">
+  <link href="{{url_for('static',filename='assets/user/vendor/simple-datatables/style.css')}}" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="{{url_for('static',filename='assets/user/css/style.css')}}" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: NiceAdmin
+  * Updated: Aug 30 2023 with Bootstrap v5.3.1
+  * Template URL: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+
+
+<script>
+  function handleStreamChange() {
+    const stream = document.getElementById("streamSelect").value;
+    const container = document.getElementById("subjectFields");
+    container.innerHTML = ""; // Clear previous
+
+    let fields = "";
+
+    const subjectMap = {
+      0: ['Math', 'Physics', 'Chemistry', 'Computer Science', 'English'],
+      3: ['Biology', 'Physics', 'Chemistry', 'Math', 'English'],
+      4: ['Biology', 'Physics', 'Chemistry', 'Computer', 'English'],
+      2: ['Accountancy', 'Economics', 'Business Studies', 'Math', 'English'],
+      1: ['History', 'Political Science', 'Economics', 'Psychology', 'English']
+    };
+
+    if (subjectMap[stream]) {
+      subjectMap[stream].forEach(subject => {
+        fields += `
+          <div class="col-md-12 mb-3">
+  <label for="${subject}" class="form-label">${subject}</label>
+  <input type="text" class="form-control" name="${subject}" id="${subject}"  pattern="^(100|[0-9]{1,2})(\.\d+)?$" required>
+</div>
+        `;
+      });
+    }
+
+    container.innerHTML = fields;
+  }
+
+
+</script>
+
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="{{ url_for('user') }}" class="logo d-flex align-items-center">
+        <span class="d-none d-lg-block">Career-Vista</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div><!-- End Logo -->
+
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+        <li class="nav-item dropdown pe-3">
+
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="{{url_for('static',filename='assets/user/img/profile.jpg')}}" alt="Profile" class="rounded-circle">
+            <span class="d-none d-md-block dropdown-toggle ps-2">{{name}}</span>
+          </a><!-- End Profile Iamge Icon -->
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6>{{name}}</h6>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="{{ url_for('signout') }}">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Sign Out</span>
+              </a>
+            </li>
+
+          </ul><!-- End Profile Dropdown Items -->
+        </li><!-- End Profile Nav -->
+
+      </ul>
+    </nav><!-- End Icons Navigation -->
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('user') }}">
+          <i class="bi bi-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li><!-- End Dashboard Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('streamselection') }}">
+          <i class="bi bi-card-list"></i>
+          <span>Stream/Domain Selector(Post-10th)</span>
+        </a>
+      </li><!-- End Contact Page Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('careerpath') }}">
+          <i class="bi bi-card-list"></i>
+          <span>Career Path Prediction(Post-10th)</span>
+        </a>
+      </li><!-- End Profile Page Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('jobrole') }}">
+          <i class="bi bi-card-list"></i>
+          <span>Job Role Recommendation</span>
+        </a>
+      </li><!-- End F.A.Q Page Nav -->
+
+<li class="nav-item">
+        <a class="nav-link" href="{{ url_for('academic') }}">
+          <i class="bi bi-card-list"></i>
+          <span>Academic Performance Predictor</span>
+        </a>
+      </li><!-- End Register Page Nav --
+
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="bi bi-card-list"></i>
+          <span>Subject Strength & Weakness</span>
+        </a>
+      </li><!-- End Login Page Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('signout') }}">
+          <i class="bi bi-box-arrow-in-right"></i>
+          <span>SignOut</span>
+        </a>
+      </li><!-- End Error 404 Page Nav -->
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+  <main id="main" class="main">
+
+    <div class="pagetitle">
+      <h1>Career Path</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">Home</a></li>
+          <li class="breadcrumb-item active"><a href="#">Career Path</a></li>
+        </ol>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <section class="section">
+      <div class="row">
+           <div class="col-lg-6">
+
+          <div class="card-fields">
+            <div class="card-body">
+              <h5 class="card-title">Form</h5>
+
+              <!-- Horizontal Form -->
+             <form id="careerForm" class="row g-3" action="/careerpath-prediction" method="POST">
+
+  <!-- Stream Selection -->
+  <div class="col-md-12">
+    <label for="streamSelect" class="form-label">Stream</label>
+    <select class="form-select" name="streamSelect" id="streamSelect" required onchange="handleStreamChange()">
+      <option selected disabled>Select</option>
+      <option value="0">Science - Computer Science</option>
+      <option value="3">Science - Biology</option>
+      <option value="4">Science - BioIP</option>
+      <option value="2">Commerce</option>
+      <option value="1">Humanities</option>
+    </select>
+  </div>
+
+  <!-- Subject Fields (dynamically populated) -->
+  <div id="subjectFields" class="col-md-12"></div>
+
+  <!-- Preferred Learning Style -->
+  <div class="col-md-12">
+    <label for="learningStyle" class="form-label">Preferred Learning Style</label>
+    <select class="form-select" name="learningStyle" id="learningStyle" required>
+      <option value="">Select</option>
+  <option value="3">Practical / Hands-on</option>
+  <option value="1">Theoretical / Reading</option>
+  <option value="0">Research-oriented</option>
+  <option value="2">Creative / Design-based</option>
+    </select>
+  </div>
+
+  <!-- Certifications -->
+  <div class="col-md-12">
+    <label for="certifications" class="form-label">Certifications</label>
+    <select class="form-select" name="certifications" id="certifications" required>
+          <option value="">Select</option>
+      <option value="3">Java</option>
+  <option value="6">Python</option>
+  <option value="7">AI / ML</option>
+  <option value="2">Web Development</option>
+  <option value="5">Finance</option>
+  <option value="1">Public Speaking</option>
+  <option value="4">Ethical Hacking</option>
+  <option value="8">Graphic Design</option>
+  <option value="0">None</option>
+    </select>
+  </div>
+
+  <!-- Internship Domain --
+  <div class="col-md-12">
+    <label for="internshipDomain" class="form-label">Internship Domain</label>
+    <select class="form-select" name="internshipDomain" id="internshipDomain" required>
+      <option value="">Select</option>
+  <option value="2">IT Firm</option>
+  <option value="4">Hospital</option>
+  <option value="1">Court</option>
+  <option value="3">NGO</option>
+  <option value="6">Bank</option>
+  <option value="5">Startup</option>
+  <option value="0">None</option>
+    </select>
+  </div>
+
+  <!-- Submit and Reset Buttons -->
+  <div class="text-center">
+   <button type="submit" class="btn" style="background-color: #008374; color: white;">Submit</button>
+    <button type="reset" class="btn btn-secondary">Reset</button>
+  </div>
+</form>
+
+<!-- End Horizontal Form -->
+
+</div>
+</div>
+        </div>
+  
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>Career-Vista</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">
+      <!-- All the links in the footer should remain intact. -->
+      <!-- You can delete the links only if you purchased the pro version. -->
+      <!-- Licensing information: https://bootstrapmade.com/license/ -->
+      <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
+     
+    </div>
+  </footer><!-- End Footer -->
+
+
+   
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{{url_for('static',filename='assets/user/vendor/apexcharts/apexcharts.min.js')}}"></script>
+  <script src="{{url_for('static',filename='assets/user/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+  <script src="{{url_for('static',filename='assets/user/vendor/chart.js/chart.umd.js')}}"></script>
+  <script src="{{url_for('static',filename='assets/user/vendor/echarts/echarts.min.js')}}"></script>
+  <script src="{{url_for('static',filename='assets/user/vendor/quill/quill.min.js')}}"></script>
+  <script src="{{url_for('static',filename='assets/user/vendor/simple-datatables/simple-datatables.js')}}"></script>
+  <script src="{{url_for('static',filename='assets/user/vendor/tinymce/tinymce.min.js')}}"></script>
+  <script src="{{url_for('static',filename='assets/user/vendor/php-email-form/validate.js')}}"></script>
+
+  <!-- Template Main JS File -->
+  <script src="{{url_for('static',filename='assets/user/js/main.js')}}"></script>
+
+</body>
+
+</html>
